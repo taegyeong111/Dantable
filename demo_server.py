@@ -23,18 +23,18 @@ class Demo:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         book = json.loads((ROOT / "app.ipynb").read_text(encoding="utf-8"))
         self.ns = {"ROOT": ROOT, "WEB_DATA": self.data_dir}
-        self.schema = "".join(book["cells"][5]["source"])
+        self.schema = "".join(book["cells"][6]["source"])
         # 입력 반복문(마지막 셀)은 실행하지 않고 필요한 준비 셀만 실행한다.
         with contextlib.redirect_stdout(io.StringIO()):
-            for index in [1, 3, 5, 7, 9]:
+            for index in [2, 4, 6, 8, 10]:
                 source = "".join(book["cells"][index]["source"])
-                if index == 1:
+                if index == 2:
                     if 'DATA = Path("data")' not in source:
                         raise ValueError("노트북의 데이터 경로를 확인해 주세요.")
                     source = source.replace('DATA = Path("data")', 'DATA = WEB_DATA')
-                if index == 3:
+                if index == 4:
                     source = source.replace('"단국대 식당 메뉴.txt"', 'ROOT / "단국대 식당 메뉴.txt"')
-                if index == 7:
+                if index == 8:
                     source = source.replace('DATA / "simulation_orders.csv"', 'ROOT / "data" / "simulation_orders.csv"')
                 exec(compile(source, f"app.ipynb cell {index}", "exec"), self.ns)
         self.cart = {}
