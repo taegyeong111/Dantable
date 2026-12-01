@@ -1,41 +1,81 @@
-# 단국대 푸드코트 주문 앱
+# 단국대 푸드코트 앱 실행 방법
 
-`app.ipynb`는 기말과제 발표와 코드 설명을 위한 노트북 입력형 초안입니다.
-메뉴 조회 → QR 모의 인증 → 주문 → 운영자 조리 처리 → 픽업 알림 → 수령 확인을 시연합니다.
+Windows PowerShell과 VS Code 기준입니다. 아래 명령을 순서대로 실행합니다.
 
-코드는 아래 순서로 읽으면 됩니다.
+1. Python·Git·VS Code가 없다면 PowerShell에서 설치합니다. 이미 설치된 항목은 건너뜁니다.
 
-1. TXT에서 메뉴 정보를 읽습니다. `Menu`와 `BreakfastMenu`로 메뉴 정보와 운영 시간을 표현합니다.
-2. 메뉴·주문·알림 세 개의 DB 표를 준비합니다.
-3. CSV를 읽고 sklearn의 `LinearRegression`으로 매장별 모델을 학습합니다.
-4. 반복 사용하는 `predict_wait()` 함수 한 개를 정의합니다.
-5. 마지막 `while`문에서 선택한 번호에 해당하는 코드를 실행합니다.
+```powershell
+winget install --exact --id Python.Python.3.12
+winget install --exact --id Git.Git
+winget install --exact --id Microsoft.VisualStudioCode
+```
 
-메뉴 담기·주문·수령·운영자 처리 코드는 마지막 셀 안에 직접 작성했습니다.
-계산은 `for`와 `if`로 풀었고, 주문 상세는 리스트·딕셔너리를 JSON 문자열로 바꿔 저장합니다.
-자동 CSV 생성, 요청 ID 처리, 별도 상태 이력 저장 등은 간단한 시연 범위에서 제외했습니다.
-체크리스트 8개 항목은 모두 실제 사용하며 노트북 주석에 표시했습니다.
+설치 후 PowerShell 또는 VS Code를 완전히 닫았다가 다시 엽니다.
+`winget`을 찾을 수 없다면 Microsoft Store에서 **앱 설치 관리자(App Installer)**를 설치한 뒤 다시 실행합니다.
 
-실행 방법:
+2. 프로젝트를 둘 상위 폴더에서 저장소를 clone하고 VS Code로 엽니다.
 
-1. Python 3.10 이상에서 `pip install -r requirements.txt`를 실행합니다.
-2. 노트북·메뉴 TXT·`data/simulation_orders.csv`가 함께 있는 상태로 이 폴더를 작업 폴더로 사용합니다.
-3. VS Code 또는 Jupyter에서 `app.ipynb`의 셀을 위에서부터 실행합니다.
-4. 마지막 셀에서 번호를 입력합니다. `0`은 종료입니다.
+```powershell
+git clone https://github.com/taegyeong111/dankook-cafeteria.git
+cd dankook-cafeteria
+code .
+```
 
-주문 시연은 **2 QR 인증 → 3 메뉴 담기 → 4 주문 → 8 조리 시작 → 8 준비 완료 → 6 알림 → 5 수령** 순서입니다.
-운영자 화면에서 매장 ID와 공통 시연 PIN `1234`를 입력합니다.
-QR은 화면에 나온 문자열을 입력하며 시연 시각으로 15분간 유효합니다. 결제는 실제 청구가 없는 모의 결제입니다.
-`with db:` 안에서 오류가 발생하면 주문 저장과 재고 차감이 함께 취소됩니다.
+3. VS Code에서 **터미널 → 새 터미널**을 열고 아래 명령을 실행합니다. 터미널은 프로젝트 폴더에 있어야 합니다.
 
-사용하는 자료:
+```powershell
+code --install-extension ms-python.python
+code --install-extension ms-toolsai.jupyter
 
-- `단국대 식당 메뉴.txt`: 매장명·메뉴명·초기 가격입니다.
-- `data/simulation_orders.csv`: 제공된 과거 모의 주문입니다. 제출할 때 함께 포함합니다.
-- `data/cafeteria_simple.db`: 간단한 버전의 메뉴·재고·주문·알림을 저장합니다. 기존 버전의 주문도 이 DB로 복사되어 있습니다.
-- `data/demo_state.json`: 학생 세션, 시연 시각, 아침밥 알림 설정입니다.
+py -3.12 --version
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 
-이전 구조의 `data/cafeteria.db`는 보관용입니다. 현재 앱은 `cafeteria_simple.db`를 사용합니다.
-재고는 현재 시연 날짜의 수량을 관리하며 날짜가 바뀌면 기본 준비 수량으로 설정합니다.
-아침밥은 바비든든의 08:00~09:00 시연 메뉴입니다. 시연 시각은 운영자 메뉴에서 이동합니다.
-모의 데이터의 앞선 날짜 80%로 학습하고 이후 20%의 MAE를 평균시간 예측과 비교합니다.
+code app.ipynb
+```
+
+가상환경의 Python을 직접 호출하므로 가상환경 활성화나 PowerShell 실행 정책 변경은 필요하지 않습니다.
+`requirements.txt`는 Python 패키지를 설치하는 파일입니다. Python 자체는 1번에서 설치합니다.
+
+4. `app.ipynb` 오른쪽 위 **커널 선택(Select Kernel) → Python 환경 → .venv**를 선택합니다.
+목록에 없다면 `Ctrl+Shift+P` → **Python: Select Interpreter**에서 프로젝트의 `.venv\Scripts\python.exe`를 지정하고 커널을 다시 선택합니다.
+작업 영역 신뢰를 물으면 본인 저장소인지 확인한 뒤 신뢰합니다.
+
+5. **모두 실행(Run All)**을 누르고 마지막 셀의 입력창에 번호를 입력합니다.
+
+- 주문 시 QR 시연 코드: `123456`
+- 시연 순서: `2 메뉴 담기 → 3 주문 → 4 내 주문 → Y → Enter → 수령할 주문번호`
+- 종료: 메인에서 `0`
+- 일반 식사: 시연 시각 10:30~18:00, 아침밥: 08:00~09:30
+
+처음 실행하면 DB와 학생 세션 파일은 자동 생성됩니다. 메뉴 TXT와 `data/simulation_orders.csv`는 clone한 폴더 안에 그대로 둡니다.
+코드를 수정한 뒤에는 실행 중인 앱을 `0`으로 종료하고 셀을 위에서부터 다시 실행합니다.
+
+다음 실행부터는 프로젝트 폴더를 열고 `.venv` 커널을 선택해 모두 실행하면 됩니다. 패키지를 매번 설치할 필요는 없습니다.
+
+설치 참고: [Python·VS Code 설치](https://learn.microsoft.com/en-us/windows/dev-environment/python), [VS Code 노트북 실행](https://code.visualstudio.com/docs/datascience/jupyter-notebooks).
+
+PC에서 휴대폰 화면으로 웹 시연하기:
+
+위의 가상환경·패키지 설치를 완료한 다음 프로젝트 폴더에서 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe demo_server.py --open
+```
+
+또는 `웹시연_실행.bat`를 더블 클릭합니다. 브라우저가 자동으로 열리며 주소는 `http://127.0.0.1:8765`입니다.
+서버 종료는 실행 터미널에서 `Ctrl+C`를 누릅니다.
+이미 실행 중인 상태에서 BAT를 다시 누르면 `이미 실행 중입니다`라는 안내와 함께 기존 시연 화면을 엽니다. 안내 창은 아무 키나 눌러 닫습니다.
+
+- PC 가운데 휴대폰 화면에서 매장 조회·QR 인증·여러 매장 담기·수량 수정·주문·준비 완료·수령을 눌러볼 수 있습니다.
+- 메뉴 하나가 다 팔리면 해당 메뉴만 `품절`로 표시하고 다른 메뉴는 계속 주문할 수 있습니다. 주메뉴가 모두 소진된 경우는 `주메뉴 품절`, 운영 시간이 끝난 경우는 `영업 종료`로 구분합니다.
+- QR 인증번호는 `123456`입니다. 카메라로 스캔하는 기능은 연결하지 않았습니다.
+- 내 주문의 `준비 완료 시연`에서 Y를 누르면 픽업 안내가 나오며 수령 완료까지 진행할 수 있습니다.
+- PC 왼쪽에서 아침 08:00·마감 09:30·점심 12:00·마감 18:00을 바꿉니다. 주문이나 장바구니가 있다면 먼저 `시연 초기화`를 누릅니다.
+- `app.ipynb`의 메뉴·DB 준비·회귀 학습·예측 코드를 재사용합니다. 노트북 입력 반복문은 실행하지 않습니다.
+- 웹 주문·재고 DB는 `data/web_demo/cafeteria_simple.db`, 학생 세션·시연 시각은 `data/web_demo/demo_state.json`에 저장합니다. `시연 초기화`는 이 웹 전용 데이터만 초기화합니다.
+- 프론트엔드 파일은 `web_demo/`, 연결 서버는 `demo_server.py`입니다. 제출용 노트북과 원래 DB는 그대로 유지합니다.
+
+기능 범위와 노트북·웹 시연의 차이는 [프로젝트 기획서](단국대_푸드코트_프로젝트_기획서.md)에 정리했습니다.

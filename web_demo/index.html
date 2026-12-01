@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#245cfa">
+  <title>단테이블 · 단국대 푸드코트</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="workspace">
+    <aside class="intro">
+      <div class="brand"><span class="brand-mark">D<span>·</span></span> DAN:TABLE</div>
+      <p class="eyebrow">DANKOOK UNIVERSITY FOOD COURT</p>
+      <h1>오늘의 한 끼,<br><span>기다림 없이.</span></h1>
+      <p class="intro-copy">메뉴를 고르고, 주문하고, 픽업까지.<br>단국대 푸드코트를 손안에서 만나보세요.</p>
+      <div class="demo-guide">
+        <p class="guide-title">화면을 직접 눌러보세요</p>
+        <div><span class="step-icon">▤</span><p><b>마음에 드는 메뉴 담기</b><small>매장을 둘러보고 장바구니에 담아요.</small></p></div>
+        <div><span class="step-icon">✓</span><p><b>한 번에 주문하기</b><small>여러 매장 메뉴도 함께 주문해요.</small></p></div>
+        <div><span class="step-icon">♧</span><p><b>준비 완료 후 픽업하기</b><small>내 주문에서 준비 완료를 시연해요.</small></p></div>
+      </div>
+      <section class="demo-tools" aria-label="시연 설정">
+        <div class="tool-heading"><span>시연 시각</span><span id="desktop-time">12:00</span></div>
+        <div class="time-options" id="time-options">
+          <button data-time="08:00">08:00</button><button data-time="09:30">09:30</button><button data-time="12:00">12:00</button><button data-time="18:00">18:00</button>
+        </div>
+        <div class="reset-row"><small>처음부터 다시 눌러보고 싶다면</small><button id="reset">시연 초기화</button></div>
+      </section>
+      <p class="desktop-note">PC 브라우저용 모바일 화면 시연</p>
+    </aside>
+    <div class="phone-wrap">
+      <div class="phone" aria-label="단테이블 모바일 앱">
+        <div class="status-bar"><b id="status-time">12:00</b><div class="island"></div><span class="status-icons" aria-hidden="true">▮▮▮ <svg width="15" height="13" viewBox="0 0 20 16"><path d="M2 5Q10-2 18 5M5 9Q10 4 15 9M8 13Q10 11 12 13" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span class="battery"></span></span></div>
+        <header class="app-header"><button class="wordmark" id="home-logo" aria-label="홈"><span class="mini-mark">D·</span> 단테이블</button><span class="campus">단국대학교</span></header>
+        <main id="screen" tabindex="-1"><div class="loading"><span class="spinner"></span><b>오늘의 메뉴를 준비하고 있어요</b><p>잠시만 기다려 주세요.</p></div></main>
+        <div id="action-bar"></div>
+        <nav id="navigation" aria-label="앱 메뉴"></nav>
+        <div class="home-indicator" aria-hidden="true"></div>
+        <div id="toast" role="status" aria-live="polite"></div>
+        <div id="modal-root"></div>
+      </div>
+      <div class="preview-label"><span></span> INTERACTIVE PREVIEW <span></span></div>
+    </div>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
